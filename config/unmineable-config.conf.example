@@ -1,0 +1,57 @@
+# ============================================================================
+# unmineable-config.conf — Config mining Unmineable di Termux
+# ----------------------------------------------------------------------------
+# CARA ISI:
+#   1. PAYOUT_COIN = koin yang kamu mau terima dari Unmineable.
+#      Contoh: BTC, ETH, DOGE, SHIB, USDT, LTC, TRX, dll.
+#      Default: BTC (paling umum).
+#   2. WALLET = alamat wallet koin itu (BUKAN seed phrase / private key!).
+#      Contoh BTC: bc1q... / 1... / 3...
+#      Contoh SHIB / USDT (ERC20/BEP20): 0x...
+#      Ganti placeholder [ALAMAT_WALLET_SAYA] dengan alamat kamu sendiri.
+#   3. WORKER = nama worker, huruf/angka/_ saja, contoh: hp1
+#   4. POOL jangan diubah kecuali kamu tahu pool RandomX Unmineable lain.
+#      rx.unmineable.com:3333 = pool RandomX (CPU) resmi Unmineable.
+#      Alternatif: rx.unmineable.com:13333 / :80, SSL: rx.unmineable.com:443
+#   5. REFERRAL_CODE = kosongkan kalau tidak punya. Kalau kamu punya kode
+#      referral Unmineable sendiri, isi tanpa tanda #.
+#      Fee Unmineable 1% — kode referral bisa hemat 0,25% (0,75% total).
+#      JANGAN pakai kode orang lain kalau kamu tidak kenal.
+# ============================================================================
+
+# Koin payout yang diterima (huruf besar, contoh: BTC)
+PAYOUT_COIN="BTC"
+
+# Alamat wallet untuk koin payout di atas
+WALLET="[ALAMAT_WALLET_SAYA]"
+
+# Nama worker (huruf, angka, _ saja)
+WORKER="[NAMA_WORKER]"
+
+# Pool RandomX Unmineable (TCP, tanpa SSL)
+POOL="rx.unmineable.com:3333"
+
+# Password pool (Unmineable pakai "x")
+POOL_PASSWORD="x"
+
+# Algoritma XMRig untuk CPU (RandomX)
+ALGO="rx/0"
+
+# Jumlah thread: "auto" atau angka, contoh: 2
+# auto = total core - 2 (kalau >= 6 core), - 1 (kalau 3-5 core), 1 (kalau 2 core)
+# RandomX butuh ~2 MB cache L3 per thread, jadi jangan pakai semua core.
+THREADS="auto"
+
+# Batas suhu HP (Celcius, suhu baterai dari termux-api).
+# Mining jeda kalau suhu > 42 C, lanjut lagi kalau <= 40 C.
+MAX_TEMP_C=42
+
+# Batas baterai (%). Mining jeda kalau baterai < 20% dan tidak di-charge.
+# Lanjut lagi kalau >= 25% atau sedang di-charge.
+MIN_BATTERY_PCT=20
+
+# Watchdog cek tiap berapa detik (default 60 detik).
+CHECK_INTERVAL=60
+
+# Kode referral Unmineable (opsional, kosongkan kalau tidak ada)
+REFERRAL_CODE=""
