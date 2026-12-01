@@ -1,0 +1,28 @@
+# Build & binary
+xmrig/
+build/
+xmrig-bin
+*.o
+*.a
+
+# Log & status runtime (jangan commit log)
+logs/*.log
+logs/*.log.1
+logs/*.log.2
+logs/*.log.3
+*.log
+.unmineable-miner/
+unmineable-miner/logs/
+
+# File status runtime miner
+.paused
+.stopped
+.no-share-flag
+
+# Config berisi wallet asli (jangan commit!)
+# Config contoh yang aman ada di config/unmineable-config.conf.example
+unmineable-miner/unmineable-config.conf
+
+# Termux / OS
+__pycache__/
+.DS_Store
